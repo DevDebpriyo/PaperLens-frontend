@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { LiquidMetalButton } from "@/components/liquid-metal-button";
+import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 
 export function Navbar() {
     const [scrolled, setScrolled] = useState(false);
@@ -53,13 +54,28 @@ export function Navbar() {
                         </h1>
                     </Link>
 
-                    {/* Desktop Navigation - Connect Wallet */}
+                    {/* Desktop Navigation - Connect Wallet / Profile */}
                     <div className="hidden md:flex items-center gap-3">
-                        <LiquidMetalButton
-                            label={renderLabel()}
-                            onClick={() => {}}
-                            width={190}
-                        />
+                        <Show when="signed-out">
+                            <SignInButton mode="modal" forceRedirectUrl="/dashboard">
+                                <div>
+                                    <LiquidMetalButton
+                                        label={renderLabel()}
+                                        onClick={() => {}}
+                                        width={190}
+                                    />
+                                </div>
+                            </SignInButton>
+                        </Show>
+                        <Show when="signed-in">
+                            <UserButton 
+                                appearance={{
+                                    elements: {
+                                        userButtonAvatarBox: "w-10 h-10 ring-2 ring-white/20"
+                                    }
+                                }}
+                            />
+                        </Show>
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -87,13 +103,28 @@ export function Navbar() {
                         onClick={() => setMobileMenuOpen(false)}
                     />
                     <div className="md:hidden fixed top-18 left-2 right-2 bg-white/10 backdrop-blur-2xl rounded-2xl border border-white/20 shadow-2xl p-4 space-y-2 z-50 ring-1 ring-white/10 flex justify-center">
-                        <LiquidMetalButton
-                            label={renderLabel()}
-                            onClick={() => {
-                                setMobileMenuOpen(false);
-                            }}
-                            width={280}
-                        />
+                        <Show when="signed-out">
+                            <SignInButton mode="modal" forceRedirectUrl="/dashboard">
+                                <div>
+                                    <LiquidMetalButton
+                                        label={renderLabel()}
+                                        onClick={() => {
+                                            setMobileMenuOpen(false);
+                                        }}
+                                        width={280}
+                                    />
+                                </div>
+                            </SignInButton>
+                        </Show>
+                        <Show when="signed-in">
+                            <UserButton 
+                                appearance={{
+                                    elements: {
+                                        userButtonAvatarBox: "w-16 h-16 ring-2 ring-white/20"
+                                    }
+                                }}
+                            />
+                        </Show>
                     </div>
                 </>
             )}
