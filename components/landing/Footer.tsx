@@ -159,15 +159,12 @@ const Footer = () => {
                                     <Link href='/'>Home</Link>
                                 </li>
                                 <li className='text-xl font-medium'>
-                                    <Link href='/about'>About us</Link>
+                                    <Link href='#about'>About us</Link>
                                 </li>
                                 <li className='text-xl font-medium'>
-                                    <Link href='/services'>Our Services</Link>
+                                    <Link href='#features'>Our Services</Link>
                                 </li>
 
-                                <li className='text-xl font-medium'>
-                                    <Link href='/projects'>Projects</Link>
-                                </li>
                             </ul>
                             <ul>
                                 <li className='text-2xl pb-2 text-black font-semibold'>
@@ -175,7 +172,7 @@ const Footer = () => {
                                 </li>
                                 <li className='text-xl font-medium'>
                                     <a
-                                        href='https://github.com/rajarshidattapy'
+                                        href='https://github.com/DevDebpriyo'
                                         target='_blank'
                                         className='underline'
                                     >
@@ -184,7 +181,7 @@ const Footer = () => {
                                 </li>
                                 <li className='text-xl font-medium'>
                                     <a
-                                        href='https://x.com/PaperLensdotide'
+                                        href='https://x.com/Deb_isadev'
                                         target='_blank'
                                         className='underline'
                                     >

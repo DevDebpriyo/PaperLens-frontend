@@ -1,7 +1,7 @@
 "use client";
 import { MoveRight, Sparkles, Check, Terminal, Globe } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 
 // Mockup Components for each step
 const Step1Mockup = () => (
@@ -96,84 +96,66 @@ const steps = [
 ];
 
 export function HowItWorks() {
-  const ref = useRef(null);
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const checkDesktop = () => setIsDesktop(window.innerWidth >= 768);
-    checkDesktop();
-    window.addEventListener("resize", checkDesktop);
-    return () => window.removeEventListener("resize", checkDesktop);
-  }, []);
+  const targetRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 80%", "center center"],
+    target: targetRef,
+    offset: ["start start", "end end"]
   });
 
-  // Card 1 (Left)
-  const x1 = useTransform(scrollYProgress, [0, 1], ["105%", "0%"]);
-  const r1 = useTransform(scrollYProgress, [0, 1], [-12, 0]);
-
-  // Card 2 (Center)
-  const y2 = useTransform(scrollYProgress, [0, 1], [40, 0]);
-  const s2 = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
-
-  // Card 3 (Right)
-  const x3 = useTransform(scrollYProgress, [0, 1], ["-105%", "0%"]);
-  const r3 = useTransform(scrollYProgress, [0, 1], [12, 0]);
+  // By mapping from 0% to -100%, the entire container will pan fully across.
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-100%"]);
 
   return (
-    <section ref={ref} className="w-full py-32 px-6 border-t border-white/5 overflow-hidden">
-      <div className="max-w-[90%] mx-auto">
-        <h2 className="text-6xl md:text-7xl font-bold mb-24 tracking-tighter text-black uppercase text-center tracking-tight">
-          How It Works
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative px-4 min-h-[500px] md:min-h-0">
-          {steps.map((step, i) => {
-            let style = {};
-            if (isDesktop) {
-              if (i === 0) style = { x: x1, rotate: r1, zIndex: 1 };
-              if (i === 1) style = { y: y2, scale: s2, zIndex: 10 };
-              if (i === 2) style = { x: x3, rotate: r3, zIndex: 1 };
-            }
-
-            return (
-              <motion.div
-                key={i}
-                style={style}
-                className="group relative flex flex-col p-4 rounded-3xl bg-[#FFA500] border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all duration-500 h-full max-w-sm mx-auto md:max-w-none w-full"
-              >
-                {/* Number Badge */}
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#FFCC00] border-2 border-black flex items-center justify-center z-20 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-colors">
-                  <span className="text-[#D98E28] font-mono font-bold text-lg">0{i + 1}</span>
-                  <div className="absolute -top-1 -right-1 text-[#D98E28]">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L15 9L24 12L15 15L12 24L9 15L0 12L9 9L12 0Z" /></svg>
-                  </div>
-                </div>
-
-                {/* Glow Effect */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-1 bg-[#D98E28]/20 blur-[10px] rounded-full opacity-50 group-hover:opacity-100 transition-opacity" />
-
-                {/* UI Mockup Area */}
-                <div className="h-64 w-full bg-[#FFF3E0] rounded-t-[20px] rounded-b-lg overflow-hidden relative border-b-2 border-black">
-                  {/* Subtle Gradient in Mockup BG */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent opacity-50" />
-                  <step.Mockup />
-                </div>
-
-                {/* Content Area */}
-                <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-xl font-bold mb-3 text-[#1A1A1A]">{step.title}</h3>
-                  <p className="text-sm text-neutral-600 leading-relaxed font-medium">
-                    {step.description}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
+    <section ref={targetRef} className="relative h-[300vh] bg-white border-t border-black/5">
+      <div className="sticky top-0 h-screen overflow-hidden flex flex-col pt-[12vh] md:pt-[18vh]">
+        
+        {/* Title stays fixed while cards scroll */}
+        <div className="w-full px-6 z-10 flex justify-center shrink-0">
+          <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-black uppercase text-center">
+            How It Works
+          </h2>
         </div>
+
+        {/* Scrollable Container */}
+        {/* pl-[100vw] places the first card precisely off-screen to the right at the start */}
+        <motion.div 
+          style={{ x }} 
+          className="flex gap-8 md:gap-16 items-center w-max mt-[10vh] md:mt-[15vh] pl-[100vw] pr-[20vw]"
+        >
+          {steps.map((step, i) => (
+            <div
+              key={i}
+              className="w-[85vw] md:w-[400px] shrink-0 group relative flex flex-col p-4 rounded-3xl bg-[#FFA500] border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all duration-500 h-[480px]"
+            >
+              {/* Number Badge */}
+              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#FFCC00] border-2 border-black flex items-center justify-center z-20 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-colors">
+                <span className="text-[#D98E28] font-mono font-bold text-lg">0{i + 1}</span>
+                <div className="absolute -top-1 -right-1 text-[#D98E28]">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L15 9L24 12L15 15L12 24L9 15L0 12L9 9L12 0Z" /></svg>
+                </div>
+              </div>
+
+              {/* Glow Effect */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-1 bg-[#D98E28]/20 blur-[10px] rounded-full opacity-50 group-hover:opacity-100 transition-opacity" />
+
+              {/* UI Mockup Area */}
+              <div className="h-64 w-full bg-[#FFF3E0] rounded-[20px] overflow-hidden relative border-2 border-black/10">
+                {/* Subtle Gradient in Mockup BG */}
+                <div className="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent opacity-50" />
+                <step.Mockup />
+              </div>
+
+              {/* Content Area */}
+              <div className="p-6 flex flex-col flex-1 mt-4 bg-white/50 rounded-2xl border border-black/5">
+                <h3 className="text-xl font-bold mb-3 text-[#1A1A1A]">{step.title}</h3>
+                <p className="text-sm text-neutral-700 leading-relaxed font-medium">
+                  {step.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

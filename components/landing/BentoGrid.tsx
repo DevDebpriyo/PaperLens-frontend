@@ -339,7 +339,7 @@ const Card = ({
 
 export default function PaperLensBentoGrid() {
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center px-4 py-24 md:px-8 md:pt-40 md:pb-24 border-t border-white/10">
+    <section id="features" className="min-h-screen flex flex-col items-center justify-center px-4 py-24 md:px-8 md:pt-40 md:pb-24 border-t border-white/10">
       <div className="max-w-[90%] mx-auto w-full">
         <h2 className="text-6xl md:text-7xl font-bold mb-24 tracking-tighter text-black uppercase text-center tracking-tight">
           Features

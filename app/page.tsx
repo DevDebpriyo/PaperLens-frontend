@@ -10,6 +10,8 @@ import { ReactLenis } from 'lenis/react';
 
 
 
+import { About } from "@/components/landing/About";
+
 export default function LandingPage() {
   return (
     <ReactLenis root>
@@ -21,6 +23,7 @@ export default function LandingPage() {
         </div>
         <Logos />
         {/* <ScrollRevealGallery /> */}
+        <About />
         <HowItWorks />
         <PaperLensBentoGrid />
         <FAQ />
